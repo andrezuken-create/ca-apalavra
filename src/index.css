@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 200 100% 96%;
+    --foreground: 215 25% 27%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 27%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 27%;
+
+    --primary: 199 89% 48%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 199 89% 48%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 45 93% 47%;
+    --accent-foreground: 0 0% 100%;
+
+    --success: 160 84% 39%;
+    --success-foreground: 0 0% 100%;
+
+    --hint: 262 83% 58%;
+    --hint-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 199 89% 48%;
+
+    --radius: 1rem;
+
+    /* Game specific colors */
+    --cell-default: 0 0% 100%;
+    --cell-selecting: 45 93% 47%;
+    --cell-found: 160 84% 39%;
+    --cell-revealed: 262 83% 58%;
+  }
+
+  .dark {
+    --background: 222.2 47% 11%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 47% 15%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 47% 15%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 199 89% 48%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 45 93% 47%;
+    --accent-foreground: 0 0% 100%;
+
+    --success: 160 84% 39%;
+    --success-foreground: 0 0% 100%;
+
+    --hint: 262 83% 58%;
+    --hint-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 25%;
+    --input: 217.2 32.6% 25%;
+    --ring: 199 89% 48%;
+
+    --cell-default: 222.2 47% 15%;
+    --cell-selecting: 45 93% 47%;
+    --cell-found: 160 84% 39%;
+    --cell-revealed: 262 83% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Nunito', system-ui, sans-serif;
+    touch-action: none;
+  }
+}
+
+@layer utilities {
+  .grid-cell {
+    @apply flex items-center justify-center font-bold uppercase rounded-lg transition-all duration-200 select-none;
+    @apply bg-[hsl(var(--cell-default))];
+  }
+
+  .grid-cell.selecting {
+    @apply bg-accent text-accent-foreground scale-110;
+  }
+
+  .grid-cell.found {
+    @apply bg-success text-success-foreground;
+  }
+
+  .grid-cell.revealed {
+    @apply bg-[hsl(var(--cell-revealed))] text-white;
+  }
+
+  .grid-cell.hint {
+    animation: hint-pulse 2s ease-out;
+    @apply bg-accent;
+  }
+
+  .word-found {
+    @apply line-through text-muted-foreground;
+  }
+
+  @keyframes hint-pulse {
+    0% { 
+      transform: scale(1); 
+      box-shadow: 0 0 0 0 hsl(var(--accent) / 0.7); 
+    }
+    50% { 
+      transform: scale(1.2); 
+      box-shadow: 0 0 10px 10px hsl(var(--accent) / 0); 
+    }
+    100% { 
+      transform: scale(1); 
+      box-shadow: 0 0 0 0 hsl(var(--accent) / 0); 
+    }
+  }
+}
